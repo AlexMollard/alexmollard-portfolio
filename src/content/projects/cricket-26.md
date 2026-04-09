@@ -1,25 +1,26 @@
-﻿---
+---
 title: Cricket 26
 date: 2025-10-01
 category: Professional
-summary: Cricket 26 advances Big Ant's cricket franchise with updated content and modern platform support.
-role: Software developer contributing to gameplay and production systems.
+summary: "A multi-platform cricket game where I implemented a client-side WebSocket stack and cross-platform TLS handshakes."
+role: "Implemented the client-side WebSocket stack and cross-platform TLS handshake support, and contributed to platform certification."
 media_images:
-  - /media/imported/cricket-26-1.jpg
-  - /media/imported/cricket-26-2.jpg
-  - /media/imported/cricket-26-3.jpg
+  - /media/professional/cricket-26/cricket-26-1.webp
+  - /media/professional/cricket-26/cricket-26-2.webp
+  - /media/professional/cricket-26/cricket-26-3.webp
 engine: Proprietary Studio Engine
-api: Other
 features:
   - Cricket franchise systems support
   - Multi-platform release workflow
-  - Gameplay and UI polish
-  - Production bug resolution
-performance_metrics:
-  - Ongoing annualized release cadence support
-  - Stable performance and quality targets in production
-external_url: https://www.bigant.com/
-featured: false
+  - Client-side WebSocket implementation
+  - Cross-platform TLS handshake implementation
+domain: Networking
+problem: "The title needed a secure WebSocket client that worked consistently across supported platforms."
+approach:
+  - "Implemented the client-side WebSocket stack and platform-specific TLS handshake path."
+  - "Validated the networking work against platform certification and release requirements."
+spotlight_order: 6
+outcomes:
+  - "The WebSocket client and TLS handshake paths shipped on PC, PlayStation and Xbox."
+  - "The title passed platform certification with the networking stack in place."
 ---
-
-Part of Big Ant's post-2022 professional release slate.
