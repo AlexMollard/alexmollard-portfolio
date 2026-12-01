@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Alex Mollard - Software Engineer</title>
+		<style>
+			@page { size: A4; margin: 12mm 14mm; }
+			* { box-sizing: border-box; }
+			body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: #14181a; }
+			h1 { margin: 0; font-size: 23pt; letter-spacing: -0.5px; }
+			.role { margin: 3px 0 0; font-size: 10.5pt; font-weight: 600; color: #b53624; }
+			.contact { margin: 7px 0 0; font-size: 9pt; color: #4a5358; }
+			a { color: inherit; text-decoration: none; }
+			header { border-bottom: 2px solid #14181a; padding-bottom: 9px; }
+			h2 { margin: 12px 0 5px; font-size: 9pt; letter-spacing: 1.2px; text-transform: uppercase; color: #b53624; border-bottom: 1px solid #d5dadd; padding-bottom: 3px; }
+			p { margin: 0 0 6px; }
+			ul { margin: 4px 0 0; padding-left: 15px; }
+			li { margin-bottom: 4px; }
+			.job { margin-bottom: 8px; }
+			.job-head { display: flex; justify-content: space-between; gap: 10px; }
+			.job-title { font-weight: 700; }
+			.job-dates { color: #4a5358; white-space: nowrap; }
+			.skills { display: grid; grid-template-columns: 81px 1fr; gap: 4px 10px; margin: 0; }
+			.skills dt { font-weight: 700; color: #4a5358; }
+			.skills dd { margin: 0; }
+			.muted { color: #4a5358; }
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Alex Mollard</h1>
+			<p class="role">Software Engineer &middot; Systems &middot; Applications &middot; Developer Tooling</p>
+			<p class="contact">
+				Melbourne, Australia &nbsp;&middot;&nbsp; <a href="mailto:alexmollard@protonmail.com">alexmollard@protonmail.com</a><br />
+				<a href="https://alexmollard.dev">alexmollard.dev</a> &nbsp;&middot;&nbsp;
+				<a href="https://github.com/AlexMollard">github.com/AlexMollard</a> &nbsp;&middot;&nbsp;
+				<a href="https://au.linkedin.com/in/alex-mollard">au.linkedin.com/in/alex-mollard</a>
+			</p>
+		</header>
+
+		<h2>Profile</h2>
+		<p>Software engineer delivering production systems and cross-platform networking, with commercial contributions across eight shipped PC and console titles since 2022. Personal projects span Android applications, C++/C# tooling and agent-assisted development with automated verification.</p>
+
+		<h2>Professional experience</h2>
+		<div class="job">
+			<div class="job-head">
+				<span class="job-title">Big Ant Studios</span>
+				<span class="job-dates">2022 - present</span>
+			</div>
+			<p class="muted">Current role: Senior Generalist Programmer</p>
+			<ul>
+				<li>Implemented Cricket 26's client-side WebSocket stack with cross-platform TLS handshake support and took the networking work through platform certification.</li>
+				<li>Delivered platform certification work across PC, PlayStation and Xbox; worked with producers to resolve release-critical issues during submission windows.</li>
+				<li>Built and maintained the UI backend for every screen in AFL 23; implemented most of TIEBREAK's UI while maintaining its legacy widget framework.</li>
+				<li>Ported gameplay systems between studio titles and stabilised integrations across the AFL, Rugby and Rugby League codebases.</li>
+			</ul>
+		</div>
+		<p><strong>Eight shipped titles:</strong> Cricket 22, AFL 23, Cricket 24, TIEBREAK, Rugby 25, AFL 26, Rugby League 26 and Cricket 26.</p>
+
+		<h2>Selected personal projects</h2>
+		<div class="job">
+			<p class="job-title"><a href="https://github.com/AlexMollard/AetherCore">AetherCore - C++ / Vulkan engine and C# tooling</a></p>
+			<ul>
+				<li>Created and am sole programmer of AetherCore, a C++/Vulkan engine with editor recovery and C# hot reload. Its MCP interface lets agents inspect and control the live editor and receive structured test results.</li>
+				<li>Direct agent-assisted development with Claude Code and Oh my PI across multiple AI providers: define architecture and acceptance criteria, review changes and verify with tests before integration.</li>
+			</ul>
+		</div>
+		<div class="job">
+			<p class="job-title"><a href="https://github.com/AlexMollard/Ironvellum">Ironvellum - Android / Kotlin / Jetpack Compose</a></p>
+			<p>Created and am sole programmer of Ironvellum, an offline-first Android training app with Room storage, CSV imports and optional Supabase services. Direct and review agent implementation; define product rules and validation requirements, including emulator testing and schema checks.</p>
+		</div>
+
+		<h2>Technical skills</h2>
+		<dl class="skills">
+			<dt>Languages</dt><dd>C++, C#, Rust, Python, GLSL/HLSL, PowerShell</dd>
+			<dt>Systems</dt><dd>WebSocket, TLS, ENet, NAT traversal, asset pipelines</dd>
+			<dt>Applications</dt><dd>C# editor tooling; Kotlin, Compose, Room and Supabase (personal projects)</dd>
+			<dt>Tooling</dt><dd>Git; MCP, Claude Code and Oh my PI (personal projects)</dd>
+			<dt>Platforms</dt><dd>PC, PlayStation, Xbox, Android (personal projects); Vulkan, OpenGL, GPU profiling</dd>
+		</dl>
+
+		<h2>Education</h2>
+		<p><strong>Advanced Diploma of Professional Game Development</strong> - AIE Melbourne</p>
+	</body>
+</html>

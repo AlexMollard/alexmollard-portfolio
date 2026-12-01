@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import { withBase } from '../utils/withBase';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	imageAlt?: string;
+	type?: 'website' | 'article';
+	noindex?: boolean;
+}
+
+const {
+	title = 'Alex Mollard | Senior Software Engineer - C++ Systems & Developer Tools',
+	description = 'Senior Generalist Programmer at Big Ant Studios in Melbourne, building C++ systems and cross-platform networking for PC and console games.',
+	image = 'media/og-cover.jpg',
+	imageAlt = 'The AetherCore Vulkan editor showing a lit 3D scene alongside inspector and hierarchy panels',
+	type = 'website',
+	noindex = false
+} = Astro.props as Props;
+
+const iconSvgHref = withBase('/favicon.svg', import.meta.env.BASE_URL);
+const iconIcoHref = withBase('/favicon.ico', import.meta.env.BASE_URL);
+const canonicalURL = Astro.url.toString();
+const siteName = 'Alex Mollard';
+const resolvedImage = image.startsWith('http://') || image.startsWith('https://')
+	? image
+	: new URL(withBase(image, import.meta.env.BASE_URL), Astro.url).toString();
+const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href={iconSvgHref} />
+		<link rel="icon" href={iconIcoHref} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={canonicalURL} />
+		<meta name="robots" content={robots} />
+		<meta name="author" content="Alex Mollard" />
+		<meta name="theme-color" content="#0b0d0e" />
+		<meta name="description" content={description} />
+
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:image" content={resolvedImage} />
+		<meta property="og:image:alt" content={imageAlt} />
+		{image === 'media/og-cover.jpg' && <meta property="og:image:width" content="1200" />}
+		{image === 'media/og-cover.jpg' && <meta property="og:image:height" content="630" />}
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={resolvedImage} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'Person',
+				name: 'Alex Mollard',
+				jobTitle: 'Senior Generalist Programmer',
+				worksFor: { '@type': 'Organization', name: 'Big Ant Studios', url: 'https://www.bigant.com/' },
+				url: new URL(withBase('/', import.meta.env.BASE_URL), Astro.url).toString(),
+				email: 'mailto:alexmollard@protonmail.com',
+				address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressCountry: 'AU' },
+				knowsAbout: ['Vulkan', 'Game engine architecture', 'Real-time rendering', 'Cross-platform networking', 'Developer tooling', 'C++', 'C#'],
+				sameAs: ['https://github.com/AlexMollard', 'https://au.linkedin.com/in/alex-mollard']
+			})}
+		/>
+		<title>{title}</title>
+	</head>
+	<body class="min-h-screen bg-ground text-paper">
+		<div class="surface-grid mx-auto max-w-6xl px-6 pb-0 pt-10 md:px-10 md:pb-0 md:pt-14">
+			<slot />
+		</div>
+		<script is:inline>
+			(() => {
+				document.addEventListener('pointermove', (event) => {
+					if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+					const card = event.target.closest('.card-pop, .card-glow');
+					if (!card) return;
+					const rect = card.getBoundingClientRect();
+					card.style.setProperty('--glow-x', `${event.clientX - rect.left}px`);
+					card.style.setProperty('--glow-y', `${event.clientY - rect.top}px`);
+				}, { passive: true });
+
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+				const finish = (el) => {
+					el.removeAttribute('data-reveal');
+					el.classList.remove('is-revealed');
+					el.style.removeProperty('--reveal-delay');
+				};
+
+				const observer = new IntersectionObserver((entries) => {
+					let order = 0;
+					entries.forEach((entry) => {
+						if (!entry.isIntersecting) return;
+						const el = entry.target;
+						observer.unobserve(el);
+						const delay = Math.min(order++, 4) * 70;
+						el.style.setProperty('--reveal-delay', `${delay}ms`);
+						el.classList.add('is-revealed');
+						// Longest transition is the section-rule line: 220ms offset + 900ms.
+						window.setTimeout(() => finish(el), delay + 1200);
+					});
+				}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+				document.querySelectorAll('main .section-rule, main .card-glow, main .card-pop').forEach((el) => {
+					el.setAttribute('data-reveal', '');
+					observer.observe(el);
+				});
+			})();
+		</script>
+	</body>
+</html>
