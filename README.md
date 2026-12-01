@@ -93,8 +93,10 @@ nslookup www.alexmollard.dev
 
 ## Project presentation
 
-The 32 project entries generate static case-study pages. Cards offer image carousels, compact previews and direct links to full pages. Galleries support arrows, keyboard navigation and dragging; labelled covers fill missing screenshots.
+Project entries generate static case-study pages. Cards offer image carousels, compact previews and direct links to full pages. Galleries support arrows, keyboard navigation and dragging; labelled covers fill missing screenshots.
 
+Featured work includes Ironvellum, AetherCore, TIEBREAK and Cricket 26. Professional titles and project ownership remain distinct from broader software-engineering positioning.
 
 The editable CV source is scripts/cv.html; public/alex-mollard-cv.pdf is the downloadable version. Review the rendered PDF whenever updating it.
 
+DreadedEscape and Early Work still use project covers. Employer screenshots require disclosure review before inclusion. The current personal-project images include repository screenshots for CSX-Forms and RS3 Analyzer.
