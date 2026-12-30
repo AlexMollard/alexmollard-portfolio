@@ -1,8 +1,8 @@
 ---
 title: Oathmere
-summary: A small online role-playing game set around a village at dusk. Players on Windows and in the browser share one world, which a C++ server runs.
+summary: An early prototype of a small online role-playing game set around a village at dusk. Players on Windows and in the browser share one world, which a C++ server runs.
 date: 2026-12-30
-category: Big Project
+category: Hobby
 role: Creator and sole programmer. I directed coding agents on the design, server, client and tools, and reviewed the result in the running game.
 media_images:
   - /media/hobbies/oathmere/campfire.webp
