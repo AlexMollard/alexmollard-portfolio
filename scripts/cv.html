@@ -39,7 +39,7 @@
 		</header>
 
 		<h2>Profile</h2>
-		<p>Software engineer delivering production systems and cross-platform networking, with commercial contributions across eight shipped PC and console titles since 2022. Personal projects span Android applications, C++/C# tooling and agent-assisted development with automated verification.</p>
+		<p>Software engineer delivering production systems and cross-platform networking, with commercial contributions across eight shipped PC and console titles since 2022. Personal projects include a C++ game engine, an online game built on it and an Android app published on F-Droid.</p>
 
 		<h2>Professional experience</h2>
 		<div class="job">
@@ -59,15 +59,19 @@
 
 		<h2>Selected personal projects</h2>
 		<div class="job">
-			<p class="job-title"><a href="https://github.com/AlexMollard/AetherCore">AetherCore - C++ / Vulkan engine and C# tooling</a></p>
+			<p class="job-title"><a href="https://github.com/AlexMollard/AetherCore">AetherCore - C++ / Vulkan game engine and editor</a></p>
 			<ul>
-				<li>Created and am sole programmer of AetherCore, a C++/Vulkan engine with editor recovery and C# hot reload. Its MCP interface lets agents inspect and control the live editor and receive structured test results.</li>
-				<li>Direct agent-assisted development with Claude Code and Oh my PI across multiple AI providers: define architecture and acceptance criteria, review changes and verify with tests before integration.</li>
+				<li>Created and am sole programmer of AetherCore, a C++/Vulkan engine with its own editor. Games are written in hot-reloaded C# or in Rust, and run on Windows or in the browser through WebGPU.</li>
+				<li>Its MCP interface lets coding agents inspect and control the live editor. Direct agent-assisted development: define architecture and acceptance criteria, review changes and verify with tests before integration.</li>
 			</ul>
 		</div>
 		<div class="job">
+			<p class="job-title"><a href="https://github.com/AlexMollard/Oathmere">Oathmere - online RPG with a C++ server</a></p>
+			<p>Created a small online game on AetherCore in which Windows and browser players share one world. The server decides movement, combat and items. Load testing with 64 clients led to a change that cut a server step from 37-58 ms to 15 ms. Agent-assisted.</p>
+		</div>
+		<div class="job">
 			<p class="job-title"><a href="https://github.com/AlexMollard/Ironvellum">Ironvellum - Android / Kotlin / Jetpack Compose</a></p>
-			<p>Created and am sole programmer of Ironvellum, an offline-first Android training app with Room storage, CSV imports and optional Supabase services. Direct and review agent implementation; define product rules and validation requirements, including emulator testing and schema checks.</p>
+			<p>Created and am sole programmer of Ironvellum, an offline-first Android training app published on F-Droid, with Room storage, CSV imports and optional Supabase services. Direct and review agent implementation; define product rules and validation requirements, including emulator testing and schema checks.</p>
 		</div>
 
 		<h2>Technical skills</h2>
@@ -76,7 +80,7 @@
 			<dt>Systems</dt><dd>WebSocket, TLS, ENet, NAT traversal, asset pipelines</dd>
 			<dt>Applications</dt><dd>C# editor tooling; Kotlin, Compose, Room and Supabase (personal projects)</dd>
 			<dt>Tooling</dt><dd>Git; MCP, Claude Code and Oh my PI (personal projects)</dd>
-			<dt>Platforms</dt><dd>PC, PlayStation, Xbox, Android (personal projects); Vulkan, OpenGL, GPU profiling</dd>
+			<dt>Platforms</dt><dd>PC, PlayStation, Xbox, Android (personal projects); Vulkan, OpenGL, WebGPU, GPU profiling</dd>
 		</dl>
 
 		<h2>Education</h2>
