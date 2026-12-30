@@ -2,6 +2,7 @@
 title: Cricket 26
 date: 2025-10-01
 category: Professional
+part: "WebSocket networking and secure connections on every platform, and certification"
 summary: "A multi-platform cricket game where I implemented a client-side WebSocket stack and cross-platform TLS handshakes."
 role: "Implemented the client-side WebSocket stack and cross-platform TLS handshake support, and contributed to platform certification."
 media_images:
@@ -19,7 +20,6 @@ problem: "The title needed a secure WebSocket client that worked consistently ac
 approach:
   - "Implemented the client-side WebSocket stack and platform-specific TLS handshake path."
   - "Validated the networking work against platform certification and release requirements."
-spotlight_order: 6
 outcomes:
   - "The WebSocket client and TLS handshake paths shipped on PC, PlayStation and Xbox."
   - "The title passed platform certification with the networking stack in place."

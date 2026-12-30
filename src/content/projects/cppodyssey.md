@@ -16,7 +16,6 @@ features:
   - Code examples with commentary
   - Hosted on GitHub Pages with just-the-docs theme
 performance_metrics: []
-external_url: https://alexmollard.github.io/CppOdyssey/
 ---
 
 The tutorials build from environment setup and core C++ concepts toward Vulkan development, with commented examples along the way.

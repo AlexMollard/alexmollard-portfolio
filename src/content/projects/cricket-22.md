@@ -2,6 +2,7 @@
 title: Cricket 22
 date: 2022-04-28
 category: Professional
+part: "Bug fixing across the game, my first professional credit"
 summary: "My first shipped professional title, where I fixed bugs during production of a multi-platform cricket game."
 role: "Fixed bugs across the game during production, as my first professional credit."
 media_images:

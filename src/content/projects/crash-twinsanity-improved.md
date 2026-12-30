@@ -5,9 +5,9 @@ date: 2026-09-21
 category: Hobby
 role: "Solo project, agent-directed: I chose fixes, specified PAL executable patches, and verified each in PCSX2; agents largely built the patcher and wiki."
 media_images:
-  - /media/hobbies/crash-twinsanity-improved/skip-prompt-beach.png
-  - /media/hobbies/crash-twinsanity-improved/skip-prompt-core.png
-engine: None
+  - /media/hobbies/crash-twinsanity-improved/skip-prompt-beach.webp
+  - /media/hobbies/crash-twinsanity-improved/skip-prompt-core.webp
+engine: Python, PS2 executable patches
 domain: Research
 features:
   - Direct ISO patching that rebuilds a modded disc image without touching the original

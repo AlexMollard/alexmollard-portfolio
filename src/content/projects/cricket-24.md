@@ -2,6 +2,7 @@
 title: Cricket 24
 date: 2023-10-05
 category: Professional
+part: "UI screens, PlayFab and PlayGo features, and certification"
 summary: "A multi-platform cricket title where I built UI screens, fixed state-flow issues, integrated PlayFab and PlayGo, and supported TRC work."
 role: "Built UI screens, fixed state-flow issues, implemented PlayFab and PlayGo features, and contributed substantially to TRC certification."
 media_images:

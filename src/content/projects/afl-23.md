@@ -2,6 +2,7 @@
 title: AFL 23
 date: 2023-05-04
 category: Professional
+part: "The UI backend behind every screen, and Academy player creation"
 summary: "AFL title where I owned the in-house UI backend, built frontend screens, and contributed to Academy player creation."
 role: "Owned and maintained the UI backend, built frontend screens, and contributed to Academy player-creation systems."
 media_images:

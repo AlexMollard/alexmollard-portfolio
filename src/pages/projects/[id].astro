@@ -1,46 +1,94 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 import { withBase } from '../../utils/withBase';
 
 export async function getStaticPaths() {
-	const projects = await getCollection('projects');
-	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+	const projects = (await getCollection('projects')).sort(
+		(a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title)
+	);
+	return projects.map((project, index) => ({
+		params: { id: project.id },
+		props: { project, next: projects[(index + 1) % projects.length] }
+	}));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { Content } = await render(project);
 const data = project.data;
+const linkLabel = data.external_label ?? (data.external_url && new URL(data.external_url).hostname === 'github.com' ? 'Source' : 'Website');
+const facts = [
+	['Year', data.date.getUTCFullYear()],
+	['Area', data.domain],
+	['Built with', data.engine === 'None' ? undefined : data.engine],
+	['Graphics API', data.api === data.engine ? undefined : data.api],
+	['Made', data.category === 'Professional' ? 'At Big Ant Studios' : data.build_mode === 'Agent-directed' ? 'Directing coding agents' : undefined]
+].filter(([, value]) => value);
+const hasNotes = Boolean(project.body?.trim());
 ---
 
-<Layout title={data.title + ' | Alex Mollard'} description={data.summary} image={data.media_images[0]} imageAlt={data.media_images[0] ? `${data.title} project preview` : undefined} type="article">
-	<main class="mx-auto max-w-[76rem] pb-12">
-		<a href={withBase('/', import.meta.env.BASE_URL)} class="atlas-chip case-study-link mb-6 inline-flex">← Back to portfolio</a>
-		<ProjectCaseStudy
-			standalone
-			title={data.title}
-			domain={data.domain}
-			api={data.api}
-			category={data.category}
-			year={data.date.getUTCFullYear()}
-			summary={data.summary}
-			role={data.role}
-			problem={data.problem}
-			approach={data.approach}
-			outcomes={data.outcomes}
-			engine={data.engine}
-			features={data.features}
-			performanceMetrics={data.performance_metrics}
-			externalUrl={data.external_url}
-			externalLabel={data.external_label}
-			evidenceLinks={data.evidence_links}
-			youtubeUrl={data.youtube_url}
-			images={data.media_images}
-			buildMode={data.build_mode}
-			buildNote={data.build_note}
-			hasNotes={Boolean(project.body?.trim())}
-			Content={Content}
-		/>
-	</main>
+<Layout title={data.title + ' | Alex Mollard'} description={data.summary} image={data.media_images[0]} imageAlt={data.media_images[0] ? `${data.title} screenshot` : undefined} type="article">
+	<article class="wrap project">
+		<h1>{data.title}</h1>
+		<p class="summary">{data.summary}</p>
+		<ProjectGallery title={data.title} images={data.media_images} />
+		<div class="project-body">
+			<aside>
+				<dl>{facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+				{(data.youtube_url || data.external_url || data.evidence_links.length > 0) && <p class="links">
+					{data.evidence_links.map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}
+					{data.youtube_url && <a href={data.youtube_url} target="_blank" rel="noreferrer">Watch the video</a>}
+					{data.external_url && <a href={data.external_url} target="_blank" rel="noreferrer">{linkLabel}</a>}
+				</p>}
+			</aside>
+			<div class="story">
+				{data.role && <section><h2>My role</h2><p>{data.role}</p></section>}
+				{data.problem && <section><h2>The problem</h2><p>{data.problem}</p></section>}
+				{data.approach.length > 0 && <section><h2>What I did</h2><ul>{data.approach.map((item) => <li>{item}</li>)}</ul></section>}
+				{data.outcomes.length > 0 && <section><h2>Result</h2><ul>{data.outcomes.map((item) => <li>{item}</li>)}</ul></section>}
+				{data.category !== 'Professional' && <details open={data.features.length <= 6}><summary><h2>Features</h2></summary><ul>{data.features.map((item) => <li>{item}</li>)}</ul></details>}
+				{data.performance_metrics.length > 0 && <details open={data.features.length <= 6}><summary><h2>Testing and structure</h2></summary><ul>{data.performance_metrics.map((item) => <li>{item}</li>)}</ul></details>}
+				{data.build_note && <section><h2>How agents were used</h2><p>{data.build_note}</p></section>}
+				{hasNotes && <section class="notes"><h2>Notes</h2><Content /></section>}
+			</div>
+		</div>
+		<a class="next" href={withBase(`/projects/${next.id}/`, import.meta.env.BASE_URL)}>
+			<span>Next project</span>
+			<strong>{next.data.title}</strong>
+		</a>
+	</article>
 </Layout>
+
+<style>
+	.project { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+	h1 { font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -0.045em; line-height: 1; overflow-wrap: anywhere; }
+	.summary { max-width: 48rem; margin-top: 1.2rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.5; }
+	.project-body { display: grid; gap: 2.5rem clamp(2rem, 6vw, 7rem); margin-top: 2.75rem; }
+	aside dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
+	aside dt { color: var(--color-muted); font-size: 0.95rem; }
+	aside dd { font-weight: 500; }
+	aside .links { margin-top: 1.25rem; }
+	.story { display: grid; gap: 2.25rem; max-width: 46rem; }
+	.story h2 { margin-bottom: 0.6rem; font-size: 1.5rem; }
+	.story summary { cursor: pointer; }
+	.story summary h2 { display: inline; margin-left: 0.3rem; }
+	.story summary::marker { color: var(--color-signal); }
+	.story summary:hover h2 { color: var(--color-signal); }
+	.story details ul { margin-top: 0.9rem; }
+	.story ul { display: grid; gap: 0.55rem; padding-left: 1.15rem; list-style: square; }
+	.story li::marker { color: var(--color-signal); }
+	.story li, .story p { color: #d9dadb; }
+	.notes :global(h2) { margin: 1.5rem 0 0.6rem; font-size: 1.25rem; }
+	.notes :global(p + p) { margin-top: 0.9rem; }
+	.next { display: block; margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+	.next span { color: var(--color-muted); }
+	.next strong { display: block; font-size: clamp(1.7rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; transition: translate 240ms ease, color 240ms ease; }
+	.next:hover strong { color: var(--color-signal); translate: 0.6rem 0; }
+	@media (min-width: 900px) {
+		.project-body { grid-template-columns: 17rem 1fr; }
+		aside { position: sticky; top: 2rem; align-self: start; }
+		aside dl { grid-template-columns: 1fr; }
+		aside .links { flex-direction: column; }
+	}
+</style>

@@ -1,6 +1,6 @@
 ---
 title: This Portfolio
-summary: The site you are reading - a static Astro build with a filterable project archive, a concise project preview, and a downloadable CV maintained in an editable HTML source.
+summary: The site you are reading. A static Astro build that opens on a real frame from my engine, which you can take apart one rendering pass at a time.
 date: 2026-09-21
 category: Hobby
 role: I set direction, information architecture and editorial standards, then review each agent-directed change.
@@ -10,9 +10,9 @@ media_images:
 engine: Astro
 domain: Tools
 features:
-  - Single-page archive generated from a typed Astro content collection, with individual static case-study routes
-  - Filterable archive with search, domain and year facets, URL-synced state, and lazy paging
-  - Single-view project previews with inline imagery and links to full case studies
+  - Project index generated from a typed Astro content collection, with individual static case-study routes
+  - A frame breakdown built from AetherCore render targets, with a slider that works by mouse, touch and keyboard
+  - A project index with filters and picture previews
   - One-page CV rendered to PDF from an editable HTML source
   - Authorship metadata on every project so agent-directed work is labelled in the UI
 problem: A stale job title, dense project copy and unsupported claims made the portfolio harder to trust.

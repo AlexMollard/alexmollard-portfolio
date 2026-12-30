@@ -6,7 +6,7 @@ summary: Modular 2D/3D framework with OpenGL/Vulkan and PBR; predecessor in my e
 role: Engine systems and rendering architecture.
 media_images:
   - /media/hobbies/odyssean-engine/odyssean-engine.webp
-engine: Odyssean Engine
+engine: C++, OpenGL and Vulkan
 api: OpenGL
 domain: Engine
 features:

@@ -4,6 +4,11 @@ date: 2022-07-30
 category: Hobby
 summary: Early learning projects in C++, Unity and OpenGL, built during an Advanced Diploma of Professional Game Development at AIE Melbourne and through self-directed work.
 domain: Gameplay
+media_images:
+  - /media/hobbies/slime-cube/slime-cube-1.webp
+  - /media/hobbies/slime-cube/slime-cube-2.webp
+  - /media/hobbies/simon/simon-2.webp
+  - /media/hobbies/shop-game/shop-game-1.webp
 engine: Unity, AIE Bootstrap, console C++, WinForms (.NET), and OpenGL
 features:
   - Shop Game (2019) - text-based console market simulator with dynamic item pricing, my first exercise in classes, structs, and reusable C++

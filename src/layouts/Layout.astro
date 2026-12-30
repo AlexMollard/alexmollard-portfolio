@@ -3,8 +3,6 @@ import '../styles/global.css';
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
 import { withBase } from '../utils/withBase';
 import ButtonWall from '../components/ButtonWall.astro';
 
@@ -18,21 +16,20 @@ interface Props {
 }
 
 const {
-	title = 'Alex Mollard | Senior Software Engineer - C++ Systems & Developer Tools',
-	description = 'Senior Generalist Programmer at Big Ant Studios in Melbourne, building C++ systems and cross-platform networking for PC and console games.',
+	title = 'Alex Mollard | Senior C++ game and engine programmer, Melbourne',
+	description = 'Senior Generalist Programmer at Big Ant Studios in Melbourne. C++ networking, UI and certification on shipped PC and console games, plus game engines, developer tools and Android apps.',
 	image = 'media/og-cover.jpg',
-	imageAlt = 'The AetherCore Vulkan editor showing a lit 3D scene alongside inspector and hierarchy panels',
+	imageAlt = 'Alex Mollard, Senior Generalist Programmer, over a sunset street rendered in the AetherCore engine',
 	type = 'website',
 	noindex = false
 } = Astro.props as Props;
 
-const iconSvgHref = withBase('/favicon.svg', import.meta.env.BASE_URL);
-const iconIcoHref = withBase('/favicon.ico', import.meta.env.BASE_URL);
+const base = import.meta.env.BASE_URL;
+const home = withBase('/', base);
 const canonicalURL = Astro.url.toString();
-const siteName = 'Alex Mollard';
 const resolvedImage = image.startsWith('http://') || image.startsWith('https://')
 	? image
-	: new URL(withBase(image, import.meta.env.BASE_URL), Astro.url).toString();
+	: new URL(withBase(image, base), Astro.url).toString();
 const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 ---
 
@@ -41,20 +38,20 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href={iconSvgHref} />
-		<link rel="icon" href={iconIcoHref} />
+		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg', base)} />
+		<link rel="icon" href={withBase('/favicon.ico', base)} />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
 		<meta name="robots" content={robots} />
 		<meta name="author" content="Alex Mollard" />
-		<meta name="theme-color" content="#0b0d0e" />
+		<meta name="theme-color" content="#121416" />
 		<meta name="description" content={description} />
 
 		<meta property="og:type" content={type} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:site_name" content={siteName} />
+		<meta property="og:site_name" content="Alex Mollard" />
 		<meta property="og:image" content={resolvedImage} />
 		<meta property="og:image:alt" content={imageAlt} />
 		{image === 'media/og-cover.jpg' && <meta property="og:image:width" content="1200" />}
@@ -72,7 +69,7 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 				name: 'Alex Mollard',
 				jobTitle: 'Senior Generalist Programmer',
 				worksFor: { '@type': 'Organization', name: 'Big Ant Studios', url: 'https://www.bigant.com/' },
-				url: new URL(withBase('/', import.meta.env.BASE_URL), Astro.url).toString(),
+				url: new URL(home, Astro.url).toString(),
 				email: 'mailto:alexmollard@protonmail.com',
 				address: { '@type': 'PostalAddress', addressLocality: 'Melbourne', addressCountry: 'AU' },
 				knowsAbout: ['Vulkan', 'Game engine architecture', 'Real-time rendering', 'Cross-platform networking', 'Developer tooling', 'C++', 'C#'],
@@ -81,49 +78,46 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 		/>
 		<title>{title}</title>
 	</head>
-	<body class="min-h-screen bg-ground text-paper">
-		<div class="surface-grid mx-auto max-w-6xl px-6 pb-0 pt-10 md:px-10 md:pb-0 md:pt-14">
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class:list={['site-header', Astro.slots.has('hero') && 'over-hero']}>
+			<nav class="site-nav wrap" aria-label="Main">
+				<a class="site-name" href={home}>Alex Mollard</a>
+				<div>
+					<a href={`${home}#shipped`}>Games</a>
+					<a href={`${home}#projects`}>Projects</a>
+					<a class="nav-extra" href={`${home}#engines`}>Engines</a>
+					<a href="#contact">Contact</a>
+				</div>
+			</nav>
+		</header>
+		<main id="main">
+			<slot name="hero" />
 			<slot />
-		</div>
-		<ButtonWall />
-		<script is:inline>
-			(() => {
-				document.addEventListener('pointermove', (event) => {
-					if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
-					const card = event.target.closest('.card-pop, .card-glow');
-					if (!card) return;
-					const rect = card.getBoundingClientRect();
-					card.style.setProperty('--glow-x', `${event.clientX - rect.left}px`);
-					card.style.setProperty('--glow-y', `${event.clientY - rect.top}px`);
-				}, { passive: true });
-
-				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-
-				const finish = (el) => {
-					el.removeAttribute('data-reveal');
-					el.classList.remove('is-revealed');
-					el.style.removeProperty('--reveal-delay');
-				};
-
-				const observer = new IntersectionObserver((entries) => {
-					let order = 0;
-					entries.forEach((entry) => {
-						if (!entry.isIntersecting) return;
-						const el = entry.target;
-						observer.unobserve(el);
-						const delay = Math.min(order++, 4) * 70;
-						el.style.setProperty('--reveal-delay', `${delay}ms`);
-						el.classList.add('is-revealed');
-						// Longest transition is the section-rule line: 220ms offset + 900ms.
-						window.setTimeout(() => finish(el), delay + 1200);
-					});
-				}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-
-				document.querySelectorAll('main .section-rule, main .card-glow, main .card-pop').forEach((el) => {
-					el.setAttribute('data-reveal', '');
-					observer.observe(el);
-				});
-			})();
-		</script>
+		</main>
+		<footer id="contact" class="site-footer">
+			<div class="wrap">
+				<h2>Get in touch</h2>
+				<a class="footer-email" href="mailto:alexmollard@protonmail.com">alexmollard@protonmail.com</a>
+				<p>Based in Melbourne. Open to software engineering roles in games, engines, developer tools and systems.</p>
+				<p class="links">
+					<a href={withBase('/alex-mollard-cv.pdf', base)} download>Download CV</a>
+					<a href="https://au.linkedin.com/in/alex-mollard" target="_blank" rel="noreferrer">LinkedIn</a>
+					<a href="https://github.com/AlexMollard" target="_blank" rel="noreferrer">GitHub</a>
+				</p>
+				<ButtonWall />
+			</div>
+		</footer>
 	</body>
 </html>
+
+<style>
+	@media (min-width: 901px) {
+		.over-hero { position: absolute; inset-inline: 0; top: 0; z-index: 5; }
+	}
+	@media (max-width: 480px) {
+		.nav-extra { display: none; }
+		.site-nav { padding-block: 0.4rem; }
+		.site-nav div { gap: 0 1rem; }
+	}
+</style>

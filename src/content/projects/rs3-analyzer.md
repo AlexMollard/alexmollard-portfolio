@@ -5,9 +5,9 @@ date: 2026-04-23
 category: Hobby
 role: Solo project. I designed scoring and the data pipeline, wrote the first version by hand, then shifted implementation to agent direction while retaining design and review.
 media_images:
-  - /media/hobbies/rs3-analyzer/trading-desk.png
-  - /media/hobbies/rs3-analyzer/watchlist.png
-engine: None
+  - /media/hobbies/rs3-analyzer/trading-desk.webp
+  - /media/hobbies/rs3-analyzer/watchlist.webp
+engine: Rust, Python, SQLite
 domain: Tools
 features:
   - Multi-factor flip scoring across ROI, volume, profit, volatility, and data reliability

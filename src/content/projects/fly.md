@@ -5,8 +5,8 @@ category: Hobby
 summary: Modern audio player with real-time visualisation, spatial audio control, and advanced audio processing using OpenAL-Soft and ImGui.
 role: "Creator and sole programmer. I designed and built the C++ desktop audio player, including playback, playlists, real-time visualisation, spatial audio and effects controls."
 media_images:
-  - /media/hobbies/fly/empty.webp
   - /media/hobbies/fly/full.webp
+  - /media/hobbies/fly/empty.webp
 engine: Native C++ WinApp
 domain: Tools
 features:

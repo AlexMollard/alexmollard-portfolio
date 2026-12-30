@@ -2,6 +2,7 @@
 title: Rugby League 26
 date: 2025-10-01
 category: Professional
+part: "Client-server features, systems shared between games, and certification"
 summary: "A rugby league title where I contributed to cross-title integration, online features and platform certification."
 role: "Worked across cross-title integration, client-server features and TRC certification."
 media_images:

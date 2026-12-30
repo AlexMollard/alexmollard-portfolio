@@ -5,16 +5,6 @@ class ProjectGallery extends HTMLElement {
       const slides = this.querySelectorAll('.gallery-slide');
       if (!track || !slides.length) return;
       this.dataset.enhanced = 'true';
-      this.querySelectorAll<HTMLImageElement>('img[data-fallback]').forEach(img => {
-        const fallback = () => {
-          if (img.dataset.failed) return;
-          img.dataset.failed = 'true';
-          img.src = img.dataset.fallback!;
-          img.alt = 'Screenshot unavailable — project cover';
-        };
-        img.addEventListener('error', fallback);
-        if (img.complete && img.naturalWidth === 0) fallback();
-      });
       const prev = this.querySelector<HTMLButtonElement>('[data-gallery-prev]');
       const next = this.querySelector<HTMLButtonElement>('[data-gallery-next]');
       const count = this.querySelector('.gallery-count');

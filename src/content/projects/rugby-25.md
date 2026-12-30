@@ -2,6 +2,7 @@
 title: Rugby 25
 date: 2025-02-13
 category: Professional
+part: "Systems from newer games, client-server work and certification"
 summary: "A multi-platform rugby title where I integrated newer studio systems, handled client-server work, and supported platform certification."
 role: "Merged systems from newer titles into an older Rugby codebase, fixed regressions, handled client-server integration, and contributed to TRC certification."
 media_images:

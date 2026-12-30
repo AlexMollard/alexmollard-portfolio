@@ -1,0 +1,143 @@
+---
+import { withBase } from '../utils/withBase';
+
+// Every picture is the same frame, read back from AetherCore's own render targets.
+const passes = [
+	{ file: 'depth', width: 1920, label: 'Depth', note: 'How far each pixel is from the camera.' },
+	{ file: 'normals', width: 1440, label: 'Normals', note: 'Which way every surface faces.' },
+	{ file: 'base', width: 1600, label: 'Base colour', note: 'Materials before any light reaches them.' },
+	{ file: 'occlusion', width: 1280, label: 'Occlusion', note: 'Soft shade where surfaces meet.' },
+	{ file: 'lit', width: 1600, label: 'Lighting', note: 'Sun, sky, shadows and fog, in HDR.' },
+	{ file: 'bloom', width: 1280, label: 'Bloom', note: 'The glow that bright areas spill.' },
+	{ file: 'final', width: 1920, label: 'Final frame', note: 'Drawn by AetherCore, my own engine. Drag to see how.' }
+];
+const last = passes.length - 1;
+const src = (file: string) => withBase(`/media/frame/${file}.webp`, import.meta.env.BASE_URL);
+const small = (file: string) => withBase(`/media/frame/${file}-960.webp`, import.meta.env.BASE_URL);
+---
+
+<frame-breakdown>
+	<div class="frame-stage">
+		{passes.map(({ file, width }, index) => (
+			index === last
+				? <img src={src(file)} srcset={`${small(file)} 960w, ${src(file)} ${width}w`} sizes="(max-width: 900px) 178vw, 100vw" alt="Two characters standing on a zebra crossing at sunset, rendered in AetherCore" width="1920" height="1080" fetchpriority="high" />
+				: <img data-srcset={`${small(file)} 960w, ${src(file)} ${width}w`} sizes="(max-width: 900px) 178vw, 100vw" alt="" width="1920" height="1080" hidden />
+		))}
+		<span class="frame-seam" hidden></span>
+	</div>
+	<div class="frame-controls" hidden>
+		<p class="frame-note"><strong data-label>{passes[last].label}</strong> <span data-note>{passes[last].note}</span></p>
+		<input type="range" min="0" max={last} step="0.01" value={last} aria-label="Rendering pass" aria-valuetext={passes[last].label} />
+		<div class="frame-steps">
+			{passes.map(({ label, note }, index) => <button type="button" data-step={index} data-text={note} aria-pressed={index === last ? 'true' : 'false'}>{label}</button>)}
+		</div>
+	</div>
+</frame-breakdown>
+
+<script>
+	class FrameBreakdown extends HTMLElement {
+		connectedCallback() {
+			const images = [...this.querySelectorAll<HTMLImageElement>('.frame-stage img')];
+			const seam = this.querySelector<HTMLElement>('.frame-seam')!;
+			const range = this.querySelector<HTMLInputElement>('input')!;
+			const steps = [...this.querySelectorAll<HTMLButtonElement>('button')];
+			const label = this.querySelector('[data-label]')!;
+			const note = this.querySelector('[data-note]')!;
+			const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const last = images.length - 1;
+			let animation = 0;
+
+			const show = (value: number) => {
+				range.value = String(value);
+				this.style.setProperty('--progress', `${(value / last) * 100}%`);
+				images.forEach((image, index) => {
+					const shown = Math.max(0, Math.min(1, value - index + 1));
+					image.style.clipPath = index === 0 || shown === 1 ? '' : `inset(0 ${(1 - shown) * 100}% 0 0)`;
+				});
+				const part = value % 1;
+				seam.hidden = part === 0;
+				seam.style.left = `${part * 100}%`;
+				const current = Math.round(value);
+				if (steps[current].getAttribute('aria-pressed') === 'true') return;
+				steps.forEach((step, index) => step.setAttribute('aria-pressed', String(index === current)));
+				label.textContent = steps[current].textContent;
+				note.textContent = steps[current].dataset.text!;
+				range.setAttribute('aria-valuetext', steps[current].textContent!);
+			};
+
+			const glide = (target: number, duration: number) => new Promise<void>((done) => {
+				cancelAnimationFrame(animation);
+				if (reduced) { show(target); done(); return; }
+				const from = Number(range.value);
+				const start = performance.now();
+				const tick = (now: number) => {
+					const t = Math.min(1, Math.max(0, (now - start) / duration));
+					show(t === 1 ? target : from + (target - from) * (t * t * (3 - 2 * t)));
+					if (t < 1) animation = requestAnimationFrame(tick);
+					else done();
+				};
+				animation = requestAnimationFrame(tick);
+			});
+
+			let touched = false;
+			const take = () => { touched = true; cancelAnimationFrame(animation); };
+			range.addEventListener('pointerdown', take);
+			range.addEventListener('input', () => { take(); show(Number(range.value)); });
+			// One arrow press moves one whole pass; the fine steps are for dragging.
+			range.addEventListener('keydown', (event) => {
+				const move = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+				if (!move) return;
+				event.preventDefault();
+				take();
+				glide(Math.max(0, Math.min(last, Math.round(Number(range.value)) + move)), 350);
+			});
+			steps.forEach((step, index) => step.addEventListener('click', () => {
+				take();
+				glide(index, 250 + 200 * Math.abs(index - Number(range.value)));
+			}));
+
+			const start = async () => {
+				const passes = images.slice(0, last);
+				passes.forEach((image) => { image.srcset = image.dataset.srcset!; });
+				try {
+					await Promise.all(passes.map((image) => image.decode()));
+				} catch {
+					return; // A missing pass leaves the finished frame on its own.
+				}
+				passes.forEach((image) => { image.hidden = false; });
+				this.querySelector<HTMLElement>('.frame-controls')!.hidden = false;
+				show(last);
+				if (reduced || scrollY > innerHeight / 2) return;
+				await new Promise((done) => setTimeout(done, 700));
+				if (!touched) await glide(0, 1300);
+				if (!touched) await glide(last, 5200);
+			};
+			if (document.readyState === 'complete') start();
+			else addEventListener('load', start, { once: true });
+		}
+	}
+	customElements.define('frame-breakdown', FrameBreakdown);
+</script>
+
+<style>
+	frame-breakdown { display: contents; }
+	.frame-stage { position: relative; overflow: hidden; background: #23272b; }
+	.frame-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 40%; }
+	.frame-stage img[hidden], .frame-controls[hidden], .frame-seam[hidden] { display: none; }
+	.frame-seam { position: absolute; inset-block: 0; width: 2px; background: var(--color-signal); }
+	.frame-note { font-size: 0.95rem; }
+	.frame-note strong { margin-right: 0.35rem; color: var(--color-signal); }
+	input { display: block; width: 100%; height: 2.25rem; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+	input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--color-signal) var(--progress, 100%), rgb(255 255 255 / 35%) 0); }
+	input::-moz-range-track { height: 4px; background: linear-gradient(90deg, var(--color-signal) var(--progress, 100%), rgb(255 255 255 / 35%) 0); }
+	input::-webkit-slider-thumb { appearance: none; width: 14px; height: 28px; margin-top: -12px; border: 0; border-radius: 2px; background: var(--color-paper); transition: scale 160ms ease; }
+	input::-moz-range-thumb { width: 14px; height: 28px; border: 0; border-radius: 2px; background: var(--color-paper); }
+	input:active::-webkit-slider-thumb { scale: 1.2; }
+	.frame-steps { display: flex; justify-content: space-between; gap: 0.25rem; }
+	.frame-steps button { min-height: 2rem; color: var(--color-muted); font-size: 0.875rem; cursor: pointer; transition: color 160ms ease; }
+	.frame-steps button:hover, .frame-steps button[aria-pressed="true"] { color: var(--color-paper); }
+	.frame-steps button[aria-pressed="true"] { font-weight: 600; }
+	@media (max-width: 900px) {
+		.frame-steps { display: none; }
+	}
+</style>

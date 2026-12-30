@@ -17,5 +17,4 @@ features:
   - Skill tree, save/load persistence, and menu/settings flows
   - Steam integration for achievements, stats, invites, and rich presence
   - AI agent behaviour systems developed by Declan
-external_url: https://github.com/AlexMollard/Tycoon
 ---

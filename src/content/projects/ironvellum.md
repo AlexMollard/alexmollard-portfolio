@@ -1,10 +1,11 @@
 ---
 title: Ironvellum
-summary: An offline-first Android application for workout planning and logging, with local Room storage, CSV imports and optional Supabase backup. Built through agent-directed development with emulator-based validation.
+summary: An Android strength tracker that plans your week, logs every set and works fully offline. Free, open source and published on F-Droid.
 date: 2026-09-23
 category: Hobby
 role: "Creator and sole programmer. I own product direction, scoring/planning models, architecture and validation; I direct and review agent-assisted implementation."
 media_images:
+  - /media/hobbies/ironvellum/app.webp
   - /media/hobbies/ironvellum/plan-log-sets.webp
   - /media/hobbies/ironvellum/finish-progress-veil.webp
 engine: Android (Kotlin, Jetpack Compose)
@@ -29,15 +30,17 @@ approach:
   - Versioned the hosted schema with a baseline, idempotent patches and a drift check.
   - Put the release gate on the local machine rather than billed CI, and audited every first-use and live-workout screen on an emulator with before-and-after screenshots.
 outcomes:
+  - Published on F-Droid and GitHub Releases under GPL-3.0, with a companion web dashboard.
   - Workout planning and logging run locally on Android, with optional cloud features.
   - The app is fully usable with no account and no backend.
   - Anyone can point the cloud at their own Supabase project, hosted or self-hosted, instead of the shared one.
 external_url: https://github.com/AlexMollard/Ironvellum
 evidence_links:
+  - label: Get it on F-Droid
+    url: https://f-droid.org/packages/com.ironvellum.app/
   - label: Agent permissions and local validation
     url: https://github.com/AlexMollard/Ironvellum/blob/main/AGENTS.md
 build_mode: Agent-directed
 build_note: >-
   Ironvellum is built by agents working under rules I set in the repository - what they may commit and push on their own, what stays my call (force-pushes, history rewrites, releases), and a local gate every change has to pass. CI is manual-only by design, so the verification floor is the gate itself: unit, instrumented, lint, and the Supabase schema assertions, run on an emulator to keep destructive test operations off the personal device. Every UI change also has to be shown working in an emulator screenshot before it counts as done.
-spotlight_order: 2
 ---

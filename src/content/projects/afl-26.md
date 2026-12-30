@@ -2,6 +2,7 @@
 title: AFL 26
 date: 2025-05-08
 category: Professional
+part: "Newer gameplay systems, PlayFab online services and server fixes"
 summary: "A multi-platform AFL title where I merged newer gameplay systems, integrated PlayFab, and fixed server-side regressions."
 role: "Merged newer-title gameplay systems into AFL, integrated PlayFab online services, and fixed server-side regressions from the merge."
 media_images:
@@ -20,6 +21,5 @@ approach:
   - "Merged updated gameplay systems from newer studio titles into the AFL codebase."
   - "Integrated PlayFab for online services."
   - "Diagnosed and fixed server-side regressions introduced by the merge."
-  - Tracked down and fixed server-side bugs introduced through the merge process.
 ---
 On AFL 26, I merged gameplay systems from newer studio titles, integrated PlayFab online services and fixed server-side regressions from the merge.

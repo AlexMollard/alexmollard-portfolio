@@ -2,6 +2,7 @@
 title: TIEBREAK
 date: 2024-08-22
 category: Professional
+part: "Most of the UI, and complete game modes"
 summary: "UI delivery and client/server integration for a shipped tennis title, maintaining a legacy widget framework during a UI transition."
 role: "Owned most of the UI implementation, built complete game modes, and bridged the in-house widget system and NoesisGUI."
 media_images:
@@ -21,7 +22,6 @@ approach:
   - "Reproduced useful NoesisGUI behavior in the existing widget system."
   - "Maintained the legacy UI so delivery could continue during the transition."
   - "Coordinated with server developers on complete game-mode flows."
-spotlight_order: 5
 outcomes:
   - "Delivered UI and complete game modes for release and later platform work."
   - "Kept the legacy UI working during the move to NoesisGUI."

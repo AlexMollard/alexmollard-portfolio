@@ -27,7 +27,8 @@ const projects = defineCollection({
 		evidence_links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
 		build_mode: z.enum(['Hand-written', 'Agent-directed']).default('Hand-written'),
 		build_note: z.string().optional(),
-		spotlight_order: z.number().int().positive().optional()
+		// The part of a shipped game I worked on, in one line.
+		part: z.string().optional()
 	})
 });
 

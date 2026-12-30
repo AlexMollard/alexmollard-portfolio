@@ -5,8 +5,8 @@ date: 2025-02-21
 category: Hobby
 role: Solo developer.
 media_images:
-  - /media/hobbies/csx-forms/basic-window.png
-engine: None
+  - /media/hobbies/csx-forms/basic-window.webp
+engine: C#, WinForms
 domain: Tools
 features:
   - WindowManager class for building forms from CSX scripts with a single #load
