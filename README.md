@@ -1,54 +1,26 @@
 # Alex Mollard — Portfolio
 
-Personal portfolio site built with [Astro](https://astro.build), showcasing C++ systems, developer tools, game development, and software engineering projects.
+The source of [alexmollard.dev](https://www.alexmollard.dev), built with [Astro](https://astro.build) and Tailwind CSS.
 
-Live at: [alexmollard.dev](https://www.alexmollard.dev)
+![The home page, opening on a frame rendered by AetherCore](public/media/hobbies/portfolio/hero.webp)
 
-## Project Structure
+## Structure
 
-```text
-/
-├── public/
-│   ├── media/                  # Placeholder SVGs for projects without screenshots
-│   │   └── imported/           # Localized project screenshots (downloaded from old site)
-│   └── favicon.svg
-├── scripts/
-│   └── localize-media.ps1      # Script to download and re-path remote media
-├── src/
-│   ├── components/
-│   │   ├── ProjectMedia.astro  # YouTube embed + image grid renderer
-│   │   └── TechSpecs.astro     # Tech stack / specs table for a project
-│   ├── content/
-│   │   └── projects/           # One .md file per project (32 total)
-│   ├── layouts/
-│   │   └── Layout.astro        # Base HTML layout
-│   ├── pages/
-│   │   └── index.astro         # Portfolio home page
-│   ├── styles/
-│   │   └── global.css
-│   └── content.config.ts       # Zod schema for the projects content collection
-└── package.json
-```
+| Path | Contents |
+|---|---|
+| `src/content/projects/` | One Markdown file per project |
+| `src/content.config.ts` | The fields a project file can have |
+| `src/pages/index.astro` | The home page |
+| `src/pages/projects/[id].astro` | The page for each project |
+| `src/components/FrameBreakdown.astro` | The rendering pass slider at the top of the home page |
+| `public/media/frame/` | The passes it shows, captured from AetherCore's render targets |
+| `scripts/cv.html` | The source of `public/alex-mollard-cv.pdf` |
 
-## Content Schema
+## Adding a project
 
-Each project file in `src/content/projects/` uses YAML frontmatter validated by Zod:
+Add a file to `src/content/projects/`. It gets its own page and a row in the list of all projects. For a shipped game, set `category: Professional` and use `part` to say in one line what you worked on. Set `build_mode: Agent-directed` when coding agents did much of the work.
 
-| Field                 | Type                                              | Required |
-| :-------------------- | :------------------------------------------------ | :------- |
-| `title`               | string                                            | Yes      |
-| `summary`             | string                                            | Yes      |
-| `date`                | date                                              | Yes      |
-| `category`            | `Professional` / `Big Project` / `Hobby`          | Yes      |
-| `role`                | string                                            | No       |
-| `youtube_url`         | string (URL)                                      | No       |
-| `media_images`        | string[]                                          | No       |
-| `engine`              | string                                            | No       |
-| `api`                 | `Vulkan` / `OpenGL` / `DirectX` / `Metal` / `WebGPU` / `Other` | No |
-| `features`            | string[]                                          | No       |
-| `performance_metrics` | string[]                                          | No       |
-| `external_url`        | string (URL)                                      | No       |
-| `featured`            | boolean                                           | No       |
+The larger projects and the row of engines on the home page are written in `src/pages/index.astro`.
 
 ## Commands
 
@@ -91,12 +63,6 @@ nslookup alexmollard.dev
 nslookup www.alexmollard.dev
 ```
 
-## Project presentation
+## CV
 
-Project entries generate static case-study pages. Cards offer image carousels, compact previews and direct links to full pages. Galleries support arrows, keyboard navigation and dragging; labelled covers fill missing screenshots.
-
-Featured work includes Ironvellum, AetherCore, TIEBREAK and Cricket 26. Professional titles and project ownership remain distinct from broader software-engineering positioning.
-
-The editable CV source is scripts/cv.html; public/alex-mollard-cv.pdf is the downloadable version. Review the rendered PDF whenever updating it.
-
-DreadedEscape and Early Work still use project covers. Employer screenshots require disclosure review before inclusion. The current personal-project images include repository screenshots for CSX-Forms and RS3 Analyzer.
+Edit `scripts/cv.html`, print it to `public/alex-mollard-cv.pdf` as A4 and check that it still fits on one page.
