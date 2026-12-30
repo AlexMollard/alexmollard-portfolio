@@ -3,30 +3,30 @@ import { withBase } from '../utils/withBase';
 
 // Every picture is the same frame, read back from AetherCore's own render targets.
 const passes = [
-	{ file: 'depth', width: 1920, label: 'Depth', note: 'How far each pixel is from the camera.' },
-	{ file: 'normals', width: 1440, label: 'Normals', note: 'Which way every surface faces.' },
-	{ file: 'base', width: 1600, label: 'Base colour', note: 'Materials before any light reaches them.' },
-	{ file: 'occlusion', width: 1280, label: 'Occlusion', note: 'Soft shade where surfaces meet.' },
-	{ file: 'lit', width: 1600, label: 'Lighting', note: 'Sun, sky, shadows and fog, in HDR.' },
-	{ file: 'bloom', width: 1280, label: 'Bloom', note: 'The glow that bright areas spill.' },
-	{ file: 'final', width: 1920, label: 'Final frame', note: 'Drawn by AetherCore, my own engine. Drag to see how.' }
+	{ file: 'depth', widths: [2560], label: 'Depth', note: 'How far each pixel is from the camera.' },
+	{ file: 'normals', widths: [2560], label: 'Normals', note: 'Which way every surface faces.' },
+	{ file: 'base', widths: [2560], label: 'Base colour', note: 'Materials before any light reaches them.' },
+	{ file: 'occlusion', widths: [2560], label: 'Occlusion', note: 'Soft shade where surfaces meet.' },
+	{ file: 'lit', widths: [2560], label: 'Lighting', note: 'Sun, sky, shadows and haze. Bright areas are still too bright for a screen.' },
+	{ file: 'bloom', widths: [], label: 'Bloom', note: 'A wide blur of the lit frame, mixed back in lightly for glow.' },
+	{ file: 'final', widths: [2560, 3840], label: 'Final frame', note: 'Tone mapping brings the light into range, then edges are smoothed.' }
 ];
 const last = passes.length - 1;
 const src = (file: string) => withBase(`/media/frame/${file}.webp`, import.meta.env.BASE_URL);
-const small = (file: string) => withBase(`/media/frame/${file}-960.webp`, import.meta.env.BASE_URL);
+const srcset = (file: string, widths: number[]) => [`${src(`${file}-960`)} 960w`, `${src(file)} 1920w`, ...widths.map((width) => `${src(`${file}-${width}`)} ${width}w`)].join(', ');
 ---
 
 <frame-breakdown>
 	<div class="frame-stage">
-		{passes.map(({ file, width }, index) => (
+		{passes.map(({ file, widths }, index) => (
 			index === last
-				? <img src={src(file)} srcset={`${small(file)} 960w, ${src(file)} ${width}w`} sizes="(max-width: 900px) 178vw, 100vw" alt="Two characters standing on a zebra crossing at sunset, rendered in AetherCore" width="1920" height="1080" fetchpriority="high" />
-				: <img data-srcset={`${small(file)} 960w, ${src(file)} ${width}w`} sizes="(max-width: 900px) 178vw, 100vw" alt="" width="1920" height="1080" hidden />
+				? <img src={src(file)} srcset={srcset(file, widths)} sizes="(max-width: 900px) 178vw, 100vw" alt="Two characters standing on a zebra crossing at sunset, rendered in AetherCore" width="1920" height="1080" fetchpriority="high" />
+				: <img data-srcset={srcset(file, widths)} sizes="(max-width: 900px) 178vw, 100vw" alt="" width="1920" height="1080" hidden />
 		))}
 		<span class="frame-seam" hidden></span>
 	</div>
 	<div class="frame-controls" hidden>
-		<p class="frame-note"><strong data-label>{passes[last].label}</strong> <span data-note>{passes[last].note}</span></p>
+		<p class="frame-note"><strong data-label>{passes[last].label}</strong> <span data-note>Drawn by AetherCore, my own engine. Drag to see how.</span></p>
 		<input type="range" min="0" max={last} step="0.01" value={last} aria-label="Rendering pass" aria-valuetext={passes[last].label} />
 		<div class="frame-steps">
 			{passes.map(({ label, note }, index) => <button type="button" data-step={index} data-text={note} aria-pressed={index === last ? 'true' : 'false'}>{label}</button>)}
