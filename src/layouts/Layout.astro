@@ -86,6 +86,7 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 					<a href={`${home}#shipped`}>Games</a>
 					<a href={`${home}#projects`}>Projects</a>
 					<a class="nav-extra" href={`${home}#engines`}>Engines</a>
+					<a href="https://alexmollard.github.io/AetherCore/" target="_blank" rel="noreferrer">AetherCore</a>
 					<a href="#contact">Contact</a>
 				</div>
 			</nav>
@@ -117,5 +118,8 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 		.nav-extra { display: none; }
 		.site-nav { padding-block: 0.4rem; }
 		.site-nav div { gap: 0 1rem; }
+	}
+	@media (max-width: 350px) {
+		.site-nav div { gap: 0 0.75rem; font-size: 0.875rem; }
 	}
 </style>
